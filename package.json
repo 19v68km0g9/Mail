@@ -1,0 +1,16 @@
+{
+  "name": "gmail-project",
+  "version": "1.0.0",
+  "description": "A simple Express project to capture input",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "body-parser": "^1.20.3",
+    "express": "^4.21.2"
+  }
+}
