@@ -5,6 +5,15 @@ const { Pool } = require('pg');
 const app = express();
 const PORT = process.env.PORT || 3000;
 
+const mongoose = require('mongoose');
+
+mongoose.connect(process.env.MONGO_URI, { useNewUrlParser: true, useUnifiedTopology: true })
+    .then(() => console.log("MongoDB connected"))
+    .catch(err => console.error("MongoDB connection error:", err));
+
+
+
+
 // Serve static files
 app.use(express.static(path.join(__dirname, 'public')));
 app.use(express.json());
@@ -41,4 +50,25 @@ app.post('/save', async (req, res) => {
   }
 });
 
-app.listen(PORT, () => console.log(`Server running at http://localhost:${PORT}`));
+const commentSchema = new mongoose.Schema({
+    name: String,
+    email: String,
+    message: String,
+    createdAt: { type: Date, default: Date.now }
+});
+
+const Comment = mongoose.model('Comment', commentSchema);
+
+
+app.post('/comments', async (req, res) => {
+    try {
+        const newComment = new Comment(req.body);
+        await newComment.save();
+        res.send("Comment saved!");
+    } catch (err) {
+        res.status(500).send("Error saving comment");
+    }
+});
+
+
+
